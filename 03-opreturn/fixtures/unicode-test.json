@@ -1,0 +1,7 @@
+{
+  "message": "Hello 世界! 🌍",
+  "languages": ["English", "中文", "Español", "العربية"],
+  "unicode_chars": "αβγδε ñáéíóú ©®™",
+  "emoji": "🚀⭐🎉💎",
+  "special": "\"quotes\" & 'apostrophes' with \\backslashes\\"
+}

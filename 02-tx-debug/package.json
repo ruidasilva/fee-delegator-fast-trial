@@ -1,0 +1,36 @@
+{
+  "name": "tx-debug-task",
+  "version": "1.0.0",
+  "description": "Task 2: Transaction Debugging and Fixing - BSV ONLY",
+  "main": "starter/cli.js",
+  "scripts": {
+    "test": "jest --verbose",
+    "test:watch": "jest --watch",
+    "pretest": "npm run validate-bsv",
+    "diagnose": "node starter/cli.js diagnose",
+    "fix": "node starter/cli.js fix",
+    "generate-fixtures": "node scripts/generate-bsv-fixtures.js",
+    "validate-bsv": "node scripts/validate-bsv-only.js"
+  },
+  "dependencies": {
+    "@bsv/sdk": "^1.0.0",
+    "commander": "^11.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "@types/jest": "^29.5.14"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testTimeout": 10000
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "bsv",
+    "bitcoin-sv",
+    "transaction-debugging",
+    "script-validation"
+  ]
+}

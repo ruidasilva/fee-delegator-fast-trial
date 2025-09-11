@@ -1,0 +1,153 @@
+{
+  "empty": {
+    "input": {},
+    "scriptHex": "006a0456545249161f8b0800000000000013abae050043bfa6a302000000",
+    "scriptLength": 30,
+    "roundTripConsistent": true,
+    "analysis": {
+      "startsWithVTRIPrefix": true,
+      "opcodeType": "PUSH22",
+      "vtriTagFound": true,
+      "payloadSize": 22
+    },
+    "generatedAt": "2025-09-10T22:35:18.371Z"
+  },
+  "sample": {
+    "input": {
+      "type": "vote",
+      "candidate": "Alice Johnson",
+      "timestamp": 1640995200,
+      "voter_id": "voter_12345",
+      "metadata": {
+        "location": "District 7",
+        "method": "electronic",
+        "verified": true
+      },
+      "signature": "304402207d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d02204c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c"
+    },
+    "scriptHex": "006a04565452494cae1f8b0800000000000013a58e410a83301444af22b3ce226aac985da1ab5e4242f25b3f6822f12b14f1eec5b63728b31be63d6687bc6682c59684a0e05d0c1c9c9cd575644fc53d0d7149110ac2132de2a619b6bc18dd754da5b5fa90b9e7f093e4beac6ad340612271c18983dd3126ef845384c58d17c9eca568bf9b219d288de425a7c81e0a1b657e300558c92b1d0a0b3fa393359fb76a6d8cae2add86ff723a8cff2f38ded4f9ffbd41010000",
+    "scriptLength": 183,
+    "roundTripConsistent": true,
+    "analysis": {
+      "startsWithVTRIPrefix": true,
+      "opcodeType": "PUSHDATA1",
+      "vtriTagFound": true,
+      "payloadSize": 174
+    },
+    "generatedAt": "2025-09-10T22:35:18.372Z"
+  },
+  "unicode-test": {
+    "input": {
+      "message": "Hello 世界! 🌍",
+      "languages": [
+        "English",
+        "中文",
+        "Español",
+        "العربية"
+      ],
+      "unicode_chars": "αβγδε ñáéíóú ©®™",
+      "emoji": "🚀⭐🎉💎",
+      "special": "\"quotes\" & 'apostrophes' with \\backslashes\\"
+    },
+    "scriptHex": "006a04565452494cef1f8b080000000000001305c1b14a03311c07e05789bfc12e7982ec05dfc188c4335ca2e9e5ecff0e07111c0aa2d422821d5c0e5df48613ce2a54c766cf7c5d4bd1f51ec1efbbc04813a95443604f3be7d97639ff7b9ceeb0be9ade81c3a92c2d55aa09621fc32c75960c38b6cbe6777e0d8e21e52ab4de81a37b5d4fbaefaeedded6b75d8d038e32b3893fd68789516382406ce3475cc4cff8c5421b9e431d9ab0083f6c55afde37931770e8913fb110e8aba7ab4d73df57b39bbe7a988183729d58e520207156fa429304db6503957b2ac63e379a06ecdc16864979a49253728a8c262971f90f45777bc5e5000000",
+    "scriptLength": 248,
+    "roundTripConsistent": true,
+    "analysis": {
+      "startsWithVTRIPrefix": true,
+      "opcodeType": "PUSHDATA1",
+      "vtriTagFound": true,
+      "payloadSize": 239
+    },
+    "generatedAt": "2025-09-10T22:35:18.373Z"
+  },
+  "large-payload": {
+    "input": {
+      "description": "Large payload test with repeated data",
+      "data": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+        "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+        "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
+        "Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt.",
+        "Explicabo nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.",
+        "Sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."
+      ],
+      "repeated_data": {
+        "pattern_1": "This is a test pattern that repeats multiple times to test compression efficiency.",
+        "pattern_2": "Another repeated pattern with different content for compression testing purposes.",
+        "pattern_3": "Yet another pattern with unique identifiers: 12345, 67890, ABCDEF, GHIJKL."
+      },
+      "metadata": {
+        "size_test": true,
+        "compression_test": true,
+        "created_at": "2024-01-01T00:00:00Z",
+        "version": "1.0.0",
+        "tags": [
+          "test",
+          "compression",
+          "large",
+          "payload",
+          "bitcoin",
+          "bsv",
+          "opreturn"
+        ]
+      },
+      "large_array": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "nested_structure": {
+        "level_1": {
+          "level_2": {
+            "level_3": {
+              "data": "Deep nested data for testing structure preservation",
+              "numbers": [
+                100,
+                200,
+                300,
+                400,
+                500
+              ],
+              "booleans": [
+                true,
+                false,
+                true,
+                false,
+                true
+              ]
+            }
+          }
+        }
+      }
+    },
+    "scriptHex": "006a04565452494d7e031f8b08000000000000135d54db6e23370cfd1542cfda60c6766e7edb36db6bde9a3eb48b20a035b44d40374b949b74917f2fa8b1b3490dc3234b9c73780e497d33135557380ba768d6e61ecb8e20e38b4f38815015f887650f8532a1d004130a1a6bfa63fdd5dca7420138d716604a3e15a82c8081c4824bb1921392560027ce5c1dc71d9067b150152b0171ab212953c8a90047c7134f2d0a34018f9b54084866688280bb88809e0f0d2f8c357f0a50e4003841605d1c2932060b87c61562aa52da04f44cc5b1a04a84e63d0697666c0de2cacad54139033d0321b814429ad22ce1d05094ed4e41b109019756e8a497a39a53684f71a2c2a21bc7e45b161482a3aa05aa95c0b1f7679708a8c1b6ed1805a2a604190ba3b4a2445f9e1d65a1a6664681e41c924301d732abf1023145c825f14451bd54bf38826b3ea36a87b4ddb26384892a153d0dc96b22a826f1045ad7ee400b4af8074dea41a652b3be275ca1c5892085c815b80a41446915a894538ddf340640e75ac528fc262f1c1a81c736cdbbcaf190040368b760a6d2ab44a8619cab268d04b801f63e01c7234551978eea684f8744632a0316b7672127093684820447d6df899d60b762b6307b76b8491029a4b94b9428bccffbd018cfffebdcb8355351a5450b0d69d2bd26bd547276aabf76ea8c163556fb924fd22b50aabd08a5771cbd67d457182255c73dd1476bce93f5348fd4379351844a7c1acdda3cecbbfd80f3289e8e40f628a791ac109a17ce9e403850054973ac4b2117aa559b9e7a3b50742faae14cb0306bf33926d953f93edf678a3ef5136fb754282a5a147d6e53f980ac543ad4b9959c2ad5f7f84bb3367f9136ddccf101ba45eec5d70ee62d53a96b1817cbd5a585abeb9bdbc1c2e71f7ebcfbf293859f7ff9f5b7dfef2fccab358104cf3655fe979e94deaca534b2e65d5a1ff7cbec2f8a599bc5b0587d1ac64fc3f8300cebfefddb5873a452e70b70bc182e06638de0aeea05d7913e801b6bbcde925d69bf278d351b169758cf36f568ac49b9e8bd17cde3eb29fc094bc117b3fe3ada855dda95bdb457f6daded85b3b0e761cedb8b0e3d28e2b3b5edaf1ca8ed776bcb1e3ad5d0c8fd644aaaa412f3427ad903ae0e9485edbe4bc5c7c5f2e75395b65ee8832cc00fdfaee453c17ee0d11541f95636f5a634d6c6143453d1887c12e86c12e87c1ae86c15e0e9ad126254f1835a0fbbc455fc9fe6ff9f8aa9fff00e766af1e65060000",
+    "scriptLength": 904,
+    "roundTripConsistent": true,
+    "analysis": {
+      "startsWithVTRIPrefix": true,
+      "opcodeType": "PUSHDATA2",
+      "vtriTagFound": true,
+      "payloadSize": 894
+    },
+    "generatedAt": "2025-09-10T22:35:18.375Z"
+  }
+}

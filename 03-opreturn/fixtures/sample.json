@@ -1,0 +1,12 @@
+{
+  "type": "vote",
+  "candidate": "Alice Johnson",
+  "timestamp": 1640995200,
+  "voter_id": "voter_12345",
+  "metadata": {
+    "location": "District 7",
+    "method": "electronic",
+    "verified": true
+  },
+  "signature": "304402207d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d02204c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c"
+}

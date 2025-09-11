@@ -1,0 +1,236 @@
+{
+  "reserve_3_utxos": {
+    "request": {
+      "n": 3,
+      "reqId": "test-req-001",
+      "ttlMs": 30000
+    },
+    "expected": {
+      "utxos": [
+        {
+          "txid": "e5f6789012345678901234567890123456789012345678901234567890a1b2c3d4",
+          "vout": 1,
+          "satoshis": 500
+        },
+        {
+          "txid": "89012345678901234567890123456789012345678901234567890a1b2c3d4e5f67",
+          "vout": 1,
+          "satoshis": 800
+        },
+        {
+          "txid": "a1b2c3d4e5f6789012345678901234567890123456789012345678901234567890",
+          "vout": 0,
+          "satoshis": 1000
+        }
+      ],
+      "totalSatoshis": 2300,
+      "reservationId": "test-req-001"
+    }
+  },
+  "reserve_insufficient": {
+    "request": {
+      "n": 20,
+      "reqId": "test-req-002",
+      "ttlMs": 30000
+    },
+    "expected": "error",
+    "errorMessage": "Insufficient UTXOs available"
+  },
+  "idempotent_call": {
+    "request": {
+      "n": 2,
+      "reqId": "test-req-003",
+      "ttlMs": 30000
+    },
+    "expected": {
+      "utxos": [
+        {
+          "txid": "e5f6789012345678901234567890123456789012345678901234567890a1b2c3d4",
+          "vout": 1,
+          "satoshis": 500
+        },
+        {
+          "txid": "89012345678901234567890123456789012345678901234567890a1b2c3d4e5f67",
+          "vout": 1,
+          "satoshis": 800
+        }
+      ],
+      "totalSatoshis": 1300,
+      "reservationId": "test-req-003"
+    },
+    "note": "Second call with same reqId should return identical result"
+  },
+  "ttlExpiry": {
+    "request": {
+      "n": 2,
+      "reqId": "ttl-expiry-test",
+      "ttlMs": 100
+    },
+    "reservedBeforeExpiry": [
+      {
+        "txid": "e5f6789012345678901234567890123456789012345678901234567890a1b2c3d4",
+        "vout": 1,
+        "satoshis": 500
+      },
+      {
+        "txid": "89012345678901234567890123456789012345678901234567890a1b2c3d4e5f67",
+        "vout": 1,
+        "satoshis": 800
+      }
+    ],
+    "availableAfterCleanup": [
+      "e5f6789012345678901234567890123456789012345678901234567890a1b2c3d4:1:500",
+      "89012345678901234567890123456789012345678901234567890a1b2c3d4e5f67:1:800"
+    ],
+    "expectedCleanedCount": 1
+  },
+  "rollbackPath": {
+    "request": {
+      "n": 3,
+      "reqId": "rollback-test",
+      "ttlMs": 30000
+    },
+    "reservedInitially": [
+      {
+        "txid": "e5f6789012345678901234567890123456789012345678901234567890a1b2c3d4",
+        "vout": 1,
+        "satoshis": 500
+      },
+      {
+        "txid": "89012345678901234567890123456789012345678901234567890a1b2c3d4e5f67",
+        "vout": 1,
+        "satoshis": 800
+      },
+      {
+        "txid": "a1b2c3d4e5f6789012345678901234567890123456789012345678901234567890",
+        "vout": 0,
+        "satoshis": 1000
+      }
+    ],
+    "availableAfterRollback": [
+      "e5f6789012345678901234567890123456789012345678901234567890a1b2c3d4:1:500",
+      "89012345678901234567890123456789012345678901234567890a1b2c3d4e5f67:1:800",
+      "a1b2c3d4e5f6789012345678901234567890123456789012345678901234567890:0:1000"
+    ]
+  },
+  "emptyPool": {
+    "request": {
+      "n": 15,
+      "reqId": "empty-pool-test",
+      "ttlMs": 30000
+    },
+    "requested": 15,
+    "available": 10,
+    "result": "failure",
+    "errorMessage": "Insufficient UTXOs available"
+  },
+  "edgeInputs": {
+    "zeroRequest": {
+      "request": {
+        "n": 0,
+        "reqId": "zero-request-test",
+        "ttlMs": 30000
+      },
+      "result": "failure",
+      "errorMessage": "Invalid request: n must be greater than 0"
+    },
+    "negativeRequest": {
+      "request": {
+        "n": -5,
+        "reqId": "negative-request-test",
+        "ttlMs": 30000
+      },
+      "result": "failure",
+      "errorMessage": "Invalid request: n must be greater than 0"
+    }
+  },
+  "performance": {
+    "request": {
+      "n": 3,
+      "reqId": "performance-test",
+      "ttlMs": 30000
+    },
+    "maxMs": 5,
+    "note": "Reservation should complete under 5ms on average"
+  },
+  "commitPath": {
+    "request": {
+      "n": 2,
+      "reqId": "commit-path-test",
+      "ttlMs": 30000
+    },
+    "expectedUtxos": [
+      {
+        "txid": "e5f6789012345678901234567890123456789012345678901234567890a1b2c3d4",
+        "vout": 1,
+        "satoshis": 500
+      },
+      {
+        "txid": "89012345678901234567890123456789012345678901234567890a1b2c3d4e5f67",
+        "vout": 1,
+        "satoshis": 800
+      }
+    ],
+    "expectedSpentCount": 2
+  },
+  "ttlBoundaryValues": {
+    "shortTtl": {
+      "request": {
+        "n": 1,
+        "reqId": "short-ttl-test",
+        "ttlMs": 1
+      },
+      "expectedCleanedCount": 1
+    },
+    "longTtl": {
+      "request": {
+        "n": 1,
+        "reqId": "long-ttl-test",
+        "ttlMs": 3600000
+      },
+      "expectedCleanedCount": 0,
+      "note": "1 hour TTL should not expire during test"
+    }
+  },
+  "idempotencyAfterExpiry": {
+    "request": {
+      "n": 2,
+      "reqId": "expired-idempotency-test",
+      "ttlMs": 50
+    },
+    "commitAfterExpiryResult": "error",
+    "rollbackAfterExpiryResult": "no-op"
+  },
+  "globalPoolConservation": {
+    "originalPoolSize": 10,
+    "note": "available + reserved + spent should always equal originalPoolSize"
+  },
+  "corruptedStateHandling": {
+    "invalidReservationId": "corrupted-test-invalid-format",
+    "malformedUtxoKey": "invalid:utxo:format:extra:parts",
+    "expectedBehavior": "graceful-skip"
+  },
+  "sustainedLoad": {
+    "commitCycles": {
+      "iterations": 100,
+      "utxosPerReservation": 1,
+      "expectedFinalReserved": 0,
+      "maxTimeMs": 1000
+    },
+    "rollbackCycles": {
+      "iterations": 100,
+      "utxosPerReservation": 1,
+      "expectedFinalAvailable": 10,
+      "expectedFinalReserved": 0,
+      "maxTimeMs": 1000
+    }
+  },
+  "concurrencyStress": {
+    "concurrentRequests": 20,
+    "utxosPerRequest": 1,
+    "availableUtxos": 10,
+    "expectedSuccessCount": 10,
+    "expectedFailureCount": 10,
+    "maxTimeMs": 100
+  }
+}

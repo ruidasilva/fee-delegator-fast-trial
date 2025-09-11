@@ -1,0 +1,78 @@
+{
+  "primary": {
+    "valid": false,
+    "failingInputIndex": 0,
+    "rule": "NULLDUMMY",
+    "explanation": "OP_CHECKMULTISIG requires OP_0 (null dummy) as first stack element due to off-by-one bug in original implementation"
+  },
+  "scenarios": {
+    "nulldummy": {
+      "valid": false,
+      "failingInputIndex": 0,
+      "rule": "NULLDUMMY",
+      "explanation": "OP_CHECKMULTISIG requires OP_0 (null dummy) as first stack element due to off-by-one bug in original implementation",
+      "fixable": true
+    },
+    "wrong_sighash": {
+      "valid": false,
+      "failingInputIndex": 0,
+      "rule": "WRONG_SIGHASH",
+      "explanation": "Signature hash type in scriptSig doesn't match the hash type used to create the signature",
+      "fixable": true
+    },
+    "nonlow_s": {
+      "valid": false,
+      "failingInputIndex": 0,
+      "rule": "NONLOW_S",
+      "explanation": "Signature S value must be low (canonical) according to BIP62",
+      "fixable": true
+    },
+    "cleanstack": {
+      "valid": false,
+      "failingInputIndex": 0,
+      "rule": "CLEANSTACK",
+      "explanation": "Stack must contain only a single true value after script execution",
+      "fixable": true
+    },
+    "redeemscript_mismatch": {
+      "valid": false,
+      "failingInputIndex": 0,
+      "rule": "REDEEMSCRIPT_MISMATCH",
+      "explanation": "P2SH redeemScript hash doesn't match the hash in scriptPubKey",
+      "fixable": true
+    },
+    "invalid_der": {
+      "valid": false,
+      "failingInputIndex": 0,
+      "rule": "INVALID_DER",
+      "explanation": "Signature is not properly DER encoded according to strict encoding rules",
+      "fixable": true
+    },
+    "malformed_scriptpubkey": {
+      "valid": false,
+      "failingInputIndex": 0,
+      "rule": "SCRIPT_ERROR",
+      "explanation": "ScriptPubKey is malformed or contains invalid opcodes",
+      "fixable": false
+    },
+    "empty_inputs": {
+      "valid": false,
+      "failingInputIndex": null,
+      "rule": "NO_INPUTS",
+      "explanation": "Transaction has no inputs",
+      "fixable": false
+    },
+    "malformed_hex": {
+      "valid": false,
+      "failingInputIndex": null,
+      "rule": "PARSE_ERROR",
+      "explanation": "Transaction hex is malformed and cannot be parsed",
+      "fixable": false
+    }
+  },
+  "performance": {
+    "diagnose_max_ms": 100,
+    "fix_max_ms": 500,
+    "simple_tx_max_ms": 50
+  }
+}
