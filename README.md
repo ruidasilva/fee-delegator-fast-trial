@@ -71,22 +71,19 @@ fee-delegator-fast-trial/
 
 **Goal:** Implement atomic UTXO selection & reservation using Redis + Lua scripts  
 **Key Challenge:** Single round-trip, concurrent safety, TTL management  
-**Technologies:** Node.js, Redis, Lua  
-**Time Estimate:** 12-16 hours
+**Technologies:** Node.js, Redis, Lua
 
 ### Task 2: Transaction Debugging & Fixing
 
 **Goal:** Diagnose script validation failures and produce corrected transactions  
 **Key Challenge:** Identify specific failing rule and apply appropriate fix  
-**Technologies:** Node.js, BSV libraries (@bsv/sdk ONLY)  
-**Time Estimate:** 8-12 hours
+**Technologies:** Node.js, BSV libraries (@bsv/sdk ONLY)
 
 ### Task 3: BSV OP_RETURN Builder
 
 **Goal:** Build VTRI payload encoder with gzip compression and proper push opcodes  
 **Key Challenge:** Exact script byte encoding, round-trip fidelity  
-**Technologies:** Node.js, gzip, base64, Bitcoin script construction  
-**Time Estimate:** 6-10 hours
+**Technologies:** Node.js, gzip, base64, Bitcoin script construction
 
 ## Evaluation Criteria
 
