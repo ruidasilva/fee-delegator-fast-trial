@@ -1,4 +1,8 @@
 {
+  "valid": false,
+  "failingInputIndex": 0,
+  "rule": "NULLDUMMY",
+  "explanation": "OP_CHECKMULTISIG requires OP_0 (null dummy) as first stack element due to off-by-one bug in original implementation",
   "primary": {
     "valid": false,
     "failingInputIndex": 0,
