@@ -9,19 +9,50 @@
   Returns: number of cleaned up reservations
 --]]
 
--- TODO: Implement cleanup logic
---
--- This script should:
--- 1. Scan for all reservation keys (hash:reservation:*)
--- 2. Check each reservation's timestamp + TTL vs current time
--- 3. For expired reservations:
---    - Move UTXOs from reserved:{reqId} back to available set
---    - Delete reservation metadata
---    - Delete reserved set
--- 4. Return count of cleaned up reservations
+local nowMs = tonumber(ARGV[1])
+if not nowMs then
+  return 0
+end
 
-local currentTime = tonumber(ARGV[1])
 local cleanedCount = 0
+local availZset = 'zset:utxos:available'
 
--- Placeholder - implement actual cleanup logic
+-- Use SCAN to iterate reservation hashes
+local cursor = '0'
+repeat
+  local scanResult = redis.call('SCAN', cursor, 'MATCH', 'hash:reservation:*', 'COUNT', 100)
+  cursor = scanResult[1]
+  local keys = scanResult[2]
+
+  for _, reservationHash in ipairs(keys) do
+    local expiresAtStr = redis.call('HGET', reservationHash, 'expiresAt')
+    local expiresAt = tonumber(expiresAtStr) or 0
+
+    if expiresAt > 0 and expiresAt <= nowMs then
+      -- Derive reqId
+      local reqId = redis.call('HGET', reservationHash, 'reqId')
+      if not reqId then
+        -- Fallback: parse from key name
+        reqId = string.sub(reservationHash, string.len('hash:reservation:') + 1)
+      end
+      local reservedSet = 'set:utxos:reserved:' .. reqId
+
+      -- Move members back to available
+      local members = redis.call('SMEMBERS', reservedSet)
+      for _, m in ipairs(members) do
+        local parts = {}
+        for part in string.gmatch(m, "[^:]+") do table.insert(parts, part) end
+        local sat = tonumber(parts[3]) or 0
+        redis.call('ZADD', availZset, sat, m)
+      end
+
+      -- Delete reservation data
+      redis.call('DEL', reservedSet)
+      redis.call('DEL', reservationHash)
+
+      cleanedCount = cleanedCount + 1
+    end
+  end
+until cursor == '0'
+
 return cleanedCount

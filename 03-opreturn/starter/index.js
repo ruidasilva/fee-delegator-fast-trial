@@ -39,14 +39,6 @@ class VtriOpReturnBuilder {
    * @returns {Object} Script hex and assembly
    */
   async buildOpReturnOutput(data) {
-    // TODO: Implement OP_RETURN script building
-    //
-    // This should:
-    // 1. Validate input data
-    // 2. Convert to JSON string and compress with gzip
-    // 3. Build Bitcoin script: OP_FALSE OP_RETURN PUSH("VTRI") PUSHDATA(compressed)
-    // 4. Return { scriptHex, asm }
-
     throw new Error("Not implemented yet");
   }
 
@@ -57,15 +49,6 @@ class VtriOpReturnBuilder {
    * @returns {Object} Decoded payload with tag validation
    */
   async decodeOpReturnOutput(scriptHex) {
-    // TODO: Implement OP_RETURN script decoding
-    //
-    // This should:
-    // 1. Validate script format
-    // 2. Extract and validate VTRI tag
-    // 3. Extract payload data
-    // 4. Decompress and parse JSON
-    // 5. Return { tag, payload }
-
     throw new Error("Not implemented yet");
   }
 
@@ -171,17 +154,13 @@ class VtriOpReturnBuilder {
    * @returns {Promise<Buffer>} Compressed data
    */
   async compressData(data) {
-    // TODO: Implement gzip compression
-    //
-    // This should:
-    // 1. Convert data to JSON string
-    // 2. Apply gzip compression
-    // 3. Return compressed buffer
-    // 4. Handle compression errors
-
-    const jsonString = JSON.stringify(data);
-    const buffer = Buffer.from(jsonString, "utf8");
-    return await gzip(buffer);
+    try {
+      const jsonString = JSON.stringify(data);
+      const buffer = Buffer.from(jsonString, "utf8");
+      return await gzip(buffer);
+    } catch (e) {
+      throw new Error("Failed to compress data");
+    }
   }
 
   /**
@@ -191,17 +170,13 @@ class VtriOpReturnBuilder {
    * @returns {Promise<any>} Decompressed JSON data
    */
   async decompressData(compressedData) {
-    // TODO: Implement gzip decompression
-    //
-    // This should:
-    // 1. Decompress the buffer
-    // 2. Convert to string
-    // 3. Parse as JSON
-    // 4. Handle decompression/parsing errors
-
-    const decompressed = await gunzip(compressedData);
-    const jsonString = decompressed.toString("utf8");
-    return JSON.parse(jsonString);
+    try {
+      const decompressed = await gunzip(compressedData);
+      const jsonString = decompressed.toString("utf8");
+      return JSON.parse(jsonString);
+    } catch (e) {
+      throw new Error("Failed to decompress or parse payload");
+    }
   }
 
   /**
@@ -211,11 +186,6 @@ class VtriOpReturnBuilder {
    * @returns {string} Assembly representation
    */
   createAssembly(scriptBuffer) {
-    // TODO: Implement script assembly generation
-    //
-    // This should create human-readable representation like:
-    // "OP_FALSE OP_RETURN PUSH4(VTRI) PUSHDATA1(<base64_data>)"
-
     const assembly = [];
     let offset = 0;
 
@@ -229,18 +199,25 @@ class VtriOpReturnBuilder {
         assembly.push("OP_RETURN");
         offset++;
       } else if (opcode >= 1 && opcode <= 75) {
-        // Direct push
         const data = scriptBuffer.slice(offset + 1, offset + 1 + opcode);
         assembly.push(`PUSH${opcode}(${data.toString("hex")})`);
         offset += 1 + opcode;
       } else if (opcode === 0x4c) {
-        // OP_PUSHDATA1
         const length = scriptBuffer[offset + 1];
         const data = scriptBuffer.slice(offset + 2, offset + 2 + length);
         assembly.push(`PUSHDATA1(${data.toString("hex")})`);
         offset += 2 + length;
+      } else if (opcode === 0x4d) {
+        const length = scriptBuffer.readUInt16LE(offset + 1);
+        const data = scriptBuffer.slice(offset + 3, offset + 3 + length);
+        assembly.push(`PUSHDATA2(${data.toString("hex")})`);
+        offset += 3 + length;
+      } else if (opcode === 0x4e) {
+        const length = scriptBuffer.readUInt32LE(offset + 1);
+        const data = scriptBuffer.slice(offset + 5, offset + 5 + length);
+        assembly.push(`PUSHDATA4(${data.toString("hex")})`);
+        offset += 5 + length;
       } else {
-        // Handle other opcodes as needed
         assembly.push(`OP_${opcode.toString(16).toUpperCase()}`);
         offset++;
       }

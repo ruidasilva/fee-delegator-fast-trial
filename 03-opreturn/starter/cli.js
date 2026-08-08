@@ -38,6 +38,10 @@ program
         console.error("Error: --in option is required");
         process.exit(1);
       }
+      if (!options.out) {
+        console.error("Error: --out option is required");
+        process.exit(1);
+      }
 
       // Read input JSON
       const inputData = JSON.parse(fs.readFileSync(options.in, "utf8"));
@@ -45,14 +49,9 @@ program
       // Encode to OP_RETURN script
       const scriptHex = await encodeOpReturn(inputData);
 
-      if (options.out) {
-        // Write to file
-        fs.writeFileSync(options.out, scriptHex);
-        console.log(`Encoded script written to ${options.out}`);
-      } else {
-        // Print to stdout
-        console.log(scriptHex);
-      }
+      // Write to file (required by tests)
+      fs.writeFileSync(options.out, scriptHex);
+      console.log(`Encoded script written to ${options.out}`);
 
       console.log(`Script length: ${scriptHex.length / 2} bytes`);
 
@@ -76,6 +75,10 @@ program
         console.error("Error: --in option is required");
         process.exit(1);
       }
+      if (!options.out) {
+        console.error("Error: --out option is required");
+        process.exit(1);
+      }
 
       // Read script hex
       const scriptHex = fs.readFileSync(options.in, "utf8").trim();
@@ -85,14 +88,9 @@ program
 
       const jsonOutput = JSON.stringify(payload, null, 2);
 
-      if (options.out) {
-        // Write to file
-        fs.writeFileSync(options.out, jsonOutput);
-        console.log(`Decoded JSON written to ${options.out}`);
-      } else {
-        // Print to stdout
-        console.log(jsonOutput);
-      }
+      // Write to file (required by tests)
+      fs.writeFileSync(options.out, jsonOutput);
+      console.log(`Decoded JSON written to ${options.out}`);
 
       console.log(`Tag: VTRI`);
       console.log(`Payload type: ${typeof payload}`);
